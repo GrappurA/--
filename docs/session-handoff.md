@@ -17,7 +17,8 @@ On 2026-12-11 it was moved into Claude Code: extracted flat into `D:\Dev\code\cl
   - `public/.nojekyll` keeps the `_next/` folder served.
 
 ## Deploy
-`npm run deploy` → `next build` then `gh-pages -d out -t` (pushes `out/` to the `gh-pages` branch).
+`npm run deploy` → `npm run build` (= `next build` + `scripts/fix-export-segments.mjs`) then `gh-pages -d out -t`
+(pushes `out/` to the `gh-pages` branch). Don't call `next build` directly for a deploy: the fix script must run.
 
 ## Current state
 - [x] All 5 screens built (Головна, Документи, Розклад, Сервіси, Профіль)
@@ -34,6 +35,12 @@ On 2026-12-11 it was moved into Claude Code: extracted flat into `D:\Dev\code\cl
 - [x] Pass card redesign (2026-12-11): new layout from `reference/pass_v2_*` (fields Гуртожиток/Кімната/Дійсний до,
       3:4 photo frame with placeholder, badge + seal + photo grouped top-right), mint/olive colors from the App Store render,
       subtle grain overlay. Split into `components/pass/`. Checked at 414/393/390 (iframe screenshots), lint + build OK.
+- [x] Instant tab switching (2026-12-11): `BottomNav` navigates on pointer-down (`router.push`) with an optimistic
+      highlight (no colour fade); `<Link>` kept for keyboard/modifier clicks. `staleTimes.static = 3600`.
+      Found + worked around a Next 16.5.1 static-export bug: prefetch asks for `route/__next.route.__PAGE__.txt`, build writes
+      `route/__next.route/__PAGE__.txt` → 404 → every switch waited for the network. `scripts/fix-export-segments.mjs`
+      (runs after `next build`) copies nested files to the dotted names. Verified via CDP: with 1s latency, switches take ~30–55ms.
+      Remove the script once Next fixes this (check: no 404s on `__next.*` files in the Network tab).
 - `lib/basePath.ts` is the single source of the `/--` prefix (next.config + manifest/icon URLs)
 
 ## Screenshot workflow (for visual comparison)
