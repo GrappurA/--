@@ -20,13 +20,14 @@
   --color-lab-bg: #e9e9f7;
   --color-chip: #f2f5f5;
 
-  /* Pass card (estimated from a photo, adjust freely) */
-  --color-pass-bg: #f6f5e4;
-  --color-pass-badge: #c9db7c;
-  --color-pass-line: #b8cf4e;
-  --color-pass-band: #7f8f4c;
+  /* Pass card (from the App Store render; reference/pass_v2_appstore.png) */
+  --color-pass-bg: #ebffdb;
+  --color-pass-badge: #d9ecb8;
+  --color-pass-line: #c5dd94;
+  --color-pass-band: #62880e;
   --color-pass-ink: #26291f;
-  --color-pass-seal: #8e8a7e;   /* watermark */
+  --color-pass-soft: #4b5243;   /* university line */
+  --color-pass-seal: #8f9a80;   /* watermark */
 }
 
 html,
@@ -67,6 +68,18 @@ body {
 }
 .marquee-track {
   transform: translateZ(0); /* isolate the clipped band from the rounded card */
+}
+
+/* Pass card grain: fine noise over the whole card (SVG turbulence, no image file) */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.35 0 0 0 0 0.25 0 0 0 1.4 -0.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
 }
 
 /* Safe areas (home-screen web app draws under the status bar / home indicator).

@@ -17,4 +17,6 @@ export const dormPass = {
   dormAddress: "вул. Академічна 4",
   validUntil: "31.08.2027",
   room: "214а",
+  // Placeholder (no real person's photo); shown in a fixed 3:4 frame
+  photo: "/pass/photo-placeholder.png",
 };
