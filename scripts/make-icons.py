@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 BG = (0x2E, 0x31, 0x92)      # --color-indigo
 ACCENT = (0xA6, 0xCE, 0x39)  # --color-lecture
-FONT = sys.argv[1] if len(sys.argv) > 1 else r"C:\Windows\Fonts\segoeuib.ttf"
+FONT = r"C:\Windows\Fonts\arial.ttf"
 OUT = os.path.join("public", "icons")
 
 
