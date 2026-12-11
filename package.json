@@ -7,7 +7,8 @@
     "build": "next build && node scripts/fix-export-segments.mjs",
     "start": "next start",
     "lint": "eslint",
-    "deploy": "npm run build && gh-pages -d out -t"
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d out --nojekyll"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",
