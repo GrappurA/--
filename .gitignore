@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# reference screenshots (contain real personal data), source zip
+/reference/
+*.zip
