@@ -1,9 +1,10 @@
-import Seal from "@/components/Seal";
 import PassBand from "@/components/pass/PassBand";
+import PassPhoto from "@/components/pass/PassPhoto";
 import PassFields from "@/components/pass/PassFields";
 import { dormPass, profile } from "@/data/profile";
 import { university } from "@/data/university";
 import { basePath } from "@/lib/basePath";
+import { LvivPolytechnicSeal } from "../LvivPolytechnicSeal";
 
 // Dorm pass card. Positions measured from reference/pass_v2_full.jpg (card 382×~461).
 // The top-right group (badge, seal, photo) is absolutely placed so it keeps its
@@ -18,17 +19,21 @@ export default function PassCard() {
 
   return (
     <article className="grain relative mx-4 mt-[10px] overflow-hidden rounded-[16px] bg-pass-bg pb-[24px] text-pass-ink shadow-[0_2px_10px_rgba(4,49,77,0.05)]">
-      <Seal className="pointer-events-none absolute top-[30px] right-[66px] size-[208px] text-pass-seal opacity-55" />
+      <LvivPolytechnicSeal
+        title=""
+        className="pointer-events-none absolute top-[30px] right-[66px] size-[208px] text-pass-seal opacity-55"
+      />
 
       <div className="absolute top-[26px] right-[20px] flex size-[62px] items-center justify-center rounded-full bg-pass-badge text-[44px] leading-none font-normal">
         {dormPass.dormNumber}
       </div>
 
-      <div className="absolute top-[100px] right-[21px] h-[136px] w-[102px] overflow-hidden rounded-[4px] border border-pass-line bg-white">
-        {/* Plain <img>: static export, and the frame fixes the size */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`${basePath}${dormPass.photo}`} alt="" className="size-full object-contain p-[12px]" />
-      </div>
+      {/* Tapping the photo opens the full-screen viewer (client component) */}
+      <PassPhoto
+        src={`${basePath}${dormPass.photo}`}
+        name={`${profile.firstName} ${profile.middleName} ${profile.lastName}`}
+        className="absolute top-[100px] right-[21px] z-10 h-[136px] w-[102px] overflow-hidden rounded-[4px] border border-pass-line bg-white"
+      />
 
       <h2 className="relative pt-[26px] pl-[28px] text-[24px] leading-[25px] font-medium">
         Перепустка
@@ -59,10 +64,6 @@ export default function PassCard() {
         <br />
         {profile.lastName}
       </p>
-
-      <span className="absolute right-[14px] bottom-[14px] rounded-full border border-pass-band/40 px-2 py-[2px] text-[10px] font-semibold tracking-[1.2px] text-pass-band">
-        DEMO
-      </span>
     </article>
   );
 }

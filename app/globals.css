@@ -4,17 +4,29 @@
 @theme {
   --font-sans: "Inter Variable", -apple-system, "SF Pro Text", system-ui, sans-serif;
 
-  --color-page: #f2f5f5;        /* default screen background */
-  --color-page-home: #eff9ff;   /* home screen background */
-  --color-indigo: #2e3192;      /* names, service titles, lab badge */
-  --color-navy: #04314d;        /* body text on profile */
-  --color-subject: #064e74;     /* lesson subject */
-  --color-ink: #30373b;         /* month, day numbers */
-  --color-muted: #7e8e95;       /* teacher, time, labels */
-  --color-faint: #9caab0;       /* chevrons, inactive nav */
+  --color-pass-accent: #b5e23c;
+
+  --color-page: #f2f5f5;
+  /* default screen background */
+  --color-page-home: #eff9ff;
+  /* home screen background */
+  --color-indigo: #2e3192;
+  /* names, service titles, lab badge */
+  --color-navy: #04314d;
+  /* body text on profile */
+  --color-subject: #064e74;
+  /* lesson subject */
+  --color-ink: #30373b;
+  /* month, day numbers */
+  --color-muted: #7e8e95;
+  /* teacher, time, labels */
+  --color-faint: #9caab0;
+  /* chevrons, inactive nav */
   --color-version: #6e7b82;
-  --color-line: #d5dbdd;        /* dividers, avatar bg */
-  --color-accent: #00a1e4;      /* active tab, today, links */
+  --color-line: #d5dbdd;
+  /* dividers, avatar bg */
+  --color-accent: #00a1e4;
+  /* active tab, today, links */
   --color-lecture: #a6ce39;
   --color-lecture-bg: #f3f6ec;
   --color-lab-bg: #e9e9f7;
@@ -26,8 +38,10 @@
   --color-pass-line: #c5dd94;
   --color-pass-band: #62880e;
   --color-pass-ink: #26291f;
-  --color-pass-soft: #4b5243;   /* university line */
-  --color-pass-seal: #8f9a80;   /* watermark */
+  --color-pass-soft: #4b5243;
+  /* university line */
+  --color-pass-seal: #8f9a80;
+  /* watermark */
 }
 
 html,
@@ -45,6 +59,7 @@ body {
 .no-scrollbar {
   scrollbar-width: none;
 }
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -56,18 +71,22 @@ body {
   from {
     transform: translate3d(0, 0, 0);
   }
+
   to {
     transform: translate3d(-50%, 0, 0);
   }
 }
+
 .marquee {
   animation: marquee 10s linear infinite;
   will-change: transform;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
+
 .marquee-track {
-  transform: translateZ(0); /* isolate the clipped band from the rounded card */
+  transform: translateZ(0);
+  /* isolate the clipped band from the rounded card */
 }
 
 /* Pass card grain: fine noise over the whole card (SVG turbulence, no image file) */
@@ -91,11 +110,13 @@ body {
 
 /* On a phone the frame fills the screen: match overscroll color to the page */
 @media (max-width: 414px) {
+
   html,
   body {
     background: var(--color-page);
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .marquee {
     animation: none;

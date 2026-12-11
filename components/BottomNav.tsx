@@ -48,22 +48,21 @@ export default function BottomNav() {
   return (
     <nav className="fixed bottom-[var(--safe-bottom)] left-1/2 z-50 flex h-[60px] w-[calc(min(100vw,414px)-42px)] -translate-x-1/2 touch-manipulation items-center rounded-full bg-white px-[5px] shadow-[0_4px_24px_rgba(4,49,77,0.12)] select-none">
       {tabs.map(({ href, label, Icon }) => {
-        const active = activeHref === href;
+        const active =
+          activeHref === href || (href !== "/" && activeHref.startsWith(`${href}/`));
         return (
           <Link
             key={href}
             href={href}
             onPointerDown={(e) => go(e, href)}
             onClick={skipClick}
-            className={`flex h-[51px] flex-1 flex-col items-center justify-center gap-[3px] rounded-[26px] ${
-              active ? "bg-page text-accent" : "text-muted"
-            }`}
+            className={`flex h-[51px] flex-1 flex-col items-center justify-center gap-[3px] rounded-[26px] ${active ? "bg-page text-accent" : "text-muted"
+              }`}
           >
             <Icon size={23} />
             <span
-              className={`text-[10px] leading-none tracking-[0.1px] ${
-                active ? "font-medium text-accent" : "text-faint"
-              }`}
+              className={`text-[10px] leading-none tracking-[0.1px] ${active ? "font-medium text-accent" : "text-faint"
+                }`}
             >
               {label}
             </span>
