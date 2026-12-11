@@ -33,7 +33,7 @@
   --color-chip: #f2f5f5;
 
   /* Pass card (from the App Store render; reference/pass_v2_appstore.png) */
-  --color-pass-bg: #ebffdb;
+  --color-pass-bg: #edf3e7;
   --color-pass-badge: #d9ecb8;
   --color-pass-line: #c5dd94;
   --color-pass-band: #62880e;
@@ -95,6 +95,7 @@ body {
   position: absolute;
   inset: 0;
   z-index: 20;
+  border-radius: inherit;
   pointer-events: none;
   opacity: 0.4;
   mix-blend-mode: multiply;

@@ -18,7 +18,7 @@ export default function PassCard() {
   ];
 
   return (
-    <article className="grain z-31 relative mx-4 mt-[10px] overflow-hidden rounded-[16px] bg-pass-bg pb-[24px] text-pass-ink shadow-[0_2px_10px_rgba(4,49,77,0.05)]">
+    <article className="grains z-31 relative mx-4 mt-[10px] overflow-hidden rounded-[16px] bg-pass-bg pb-[24px] text-pass-ink shadow-[0_2px_10px_rgba(4,49,77,0.05)]">
       <LvivPolytechnicSeal
         title=""
         className="pointer-events-none absolute top-[30px] right-[66px] size-[208px] text-pass-seal opacity-55"
