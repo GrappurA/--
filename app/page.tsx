@@ -7,7 +7,7 @@ import { university } from "@/data/university";
 export default function HomePage() {
   return (
     <main className="min-h-dvh bg-page-home pb-32">
-      <h1 className="px-4 pt-[57px] text-[21.5px] leading-[26px] font-semibold text-indigo">
+      <h1 className="px-4 pt-[calc(57px+var(--safe-top))] text-[21.5px] leading-[26px] font-semibold text-indigo">
         {university.titleLine1}
         <br />
         {university.titleLine2}

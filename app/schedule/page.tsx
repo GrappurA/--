@@ -15,7 +15,7 @@ export default function SchedulePage() {
     <main className="min-h-dvh bg-page pb-32">
       {/* White header block */}
       <header className="bg-white pb-[11px]">
-        <div className="flex items-center justify-between px-4 pt-[56px]">
+        <div className="flex items-center justify-between px-4 pt-[calc(56px+var(--safe-top))]">
           <h1 className="text-[29px] leading-9 font-semibold tracking-[-0.2px] text-black">Розклад</h1>
           <div className="mr-[6px] flex items-center gap-[27px] text-accent">
             <button aria-label="Пошук">

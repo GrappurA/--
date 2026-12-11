@@ -23,7 +23,7 @@ export default function BottomNav() {
   const pathname = usePathname().replace(/\/$/, "") || "/";
 
   return (
-    <nav className="fixed bottom-[34px] left-1/2 z-50 flex h-[60px] w-[calc(min(100vw,414px)-42px)] -translate-x-1/2 items-center rounded-full bg-white px-[5px] shadow-[0_4px_24px_rgba(4,49,77,0.12)]">
+    <nav className="fixed bottom-[var(--safe-bottom)] left-1/2 z-50 flex h-[60px] w-[calc(min(100vw,414px)-42px)] -translate-x-1/2 items-center rounded-full bg-white px-[5px] shadow-[0_4px_24px_rgba(4,49,77,0.12)]">
       {tabs.map(({ href, label, Icon }) => {
         const active = pathname === href;
         return (

@@ -48,17 +48,40 @@ body {
   display: none;
 }
 
-/* Pass card scrolling band */
+/* Pass card scrolling band.
+   Own GPU layer (translate3d + will-change + backface-visibility) so iOS Safari
+   doesn't re-rasterize the strip mid-animation, which showed up as random flashes. */
 @keyframes marquee {
   from {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 .marquee {
-  animation: marquee 14s linear infinite;
+  animation: marquee 10s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.marquee-track {
+  transform: translateZ(0); /* isolate the clipped band from the rounded card */
+}
+
+/* Safe areas (home-screen web app draws under the status bar / home indicator).
+   The design's paddings already assume a ~46px status bar; only add what a taller one needs. */
+:root {
+  --safe-top: max(0px, calc(env(safe-area-inset-top) - 46px));
+  --safe-bottom: max(34px, env(safe-area-inset-bottom));
+}
+
+/* On a phone the frame fills the screen: match overscroll color to the page */
+@media (max-width: 414px) {
+  html,
+  body {
+    background: var(--color-page);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .marquee {

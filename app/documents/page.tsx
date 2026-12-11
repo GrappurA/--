@@ -49,11 +49,12 @@ export default function DocumentsPage() {
         </div>
 
         {/* scrolling band (two copies for a seamless loop) */}
-        <div className="relative mt-[14px] h-[31px] overflow-hidden bg-pass-band">
+        <div className="marquee-track relative mt-[14px] h-[31px] overflow-hidden bg-pass-band">
           <div className="marquee flex w-max items-center whitespace-nowrap">
             {[0, 1].map((copy) => (
               <span key={copy} className="flex">
-                {[0, 1, 2].map((i) => (
+                {/* 2 items per copy (~510px) is enough to cover the card width */}
+                {[0, 1].map((i) => (
                   <span
                     key={i}
                     className="flex h-[31px] items-center text-[14.5px] font-semibold tracking-[0.2px] text-white"

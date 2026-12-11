@@ -3,10 +3,22 @@ import "@fontsource-variable/inter";
 import "./globals.css";
 import BottomNav from "@/components/BottomNav";
 import { university } from "@/data/university";
+import { basePath } from "@/lib/basePath";
 
 export const metadata: Metadata = {
   title: university.shortName,
   description: "Студентський застосунок (демо для портфоліо)",
+  // Home-screen web app on iOS: no Safari UI, content draws under the status bar
+  appleWebApp: {
+    capable: true,
+    title: university.shortName,
+    statusBarStyle: "black-translucent",
+  },
+  icons: {
+    apple: `${basePath}/icons/apple-touch-icon.png`,
+  },
+  // Legacy tag still read by older iOS versions (Next only emits the standard one)
+  other: { "apple-mobile-web-app-capable": "yes" },
 };
 
 export const viewport: Viewport = {
